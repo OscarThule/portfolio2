@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thule-Oscar | Specializations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    :root {
+      --primary: #2c5364;
+      --secondary: #3498db;
+      --accent: #2ecc71;
+      --dark: #0f2027;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--dark), #203a43, var(--primary));
+      color: var(--light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(15, 32, 39, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .header-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    
+    .intro h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .portfolio-label {
+      font-size: 1rem;
+      font-weight: normal;
+      background: rgba(46, 204, 113, 0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-left: 0.8rem;
+    }
+    
+    .portfolio-pictures {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .portfolio-pictures img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--secondary);
+      transition: var(--transition);
+    }
+    
+    .portfolio-pictures img:hover {
+      transform: scale(1.1);
+      border-color: var(--accent);
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    
+    nav a:hover {
+      background: rgba(52, 152, 219, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    /* Main Content Styles */
+    main {
+      flex: 1;
+      margin: 2rem auto;
+      width: 100%;
+    }
+    
+    section {
+      margin-bottom: 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    /* Page Title Section */
+    .page-title {
+      text-align: center;
+    }
+    
+    .degree-badge {
+      display: inline-block;
+      background: rgba(46, 204, 113, 0.2);
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      margin-top: 1rem;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    
+    /* Specialization Grid */
+    .specialization-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .specialty-card {
+      background: rgba(15, 32, 39, 0.7);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .specialty-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .card-header {
+      padding: 1.5rem;
+      background: rgba(52, 152, 219, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .card-header i {
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    
+    .card-header h3 {
+      margin: 0;
+      color: var(--light);
+    }
+    
+    .card-body {
+      padding: 1.5rem;
+    }
+    
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    .tech-pill {
+      background: rgba(46, 204, 113, 0.2);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    
+    .progress-container {
+      margin-top: 1.5rem;
+    }
+    
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+    }
+    
+    .frontend .progress-fill { width: 90%; }
+    .backend .progress-fill { width: 85%; }
+    .database .progress-fill { width: 80%; }
+    .devops .progress-fill { width: 75%; }
+    .mobile .progress-fill { width: 70%; }
+    
+    /* Timeline Section */
+    .experience-timeline {
+      position: relative;
+    }
+    
+    .timeline-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .journey-subtitle {
+      display: inline-block;
+      background: rgba(46, 204, 113, 0.2);
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      margin-top: 1rem;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--secondary), var(--accent));
+      border-radius: 2px;
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      width: 50%;
+      padding: 0 2rem;
+      box-sizing: border-box;
+    }
+    
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      padding-right: 3rem;
+    }
+    
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      padding-left: 3rem;
+    }
+    
+    .timeline-content {
+      background: rgba(15, 32, 39, 0.7);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .timeline-date {
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .timeline-role {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+      color: var(--secondary);
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: var(--transition);
+      margin-top: 1.5rem;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Footer Styles */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      background: rgba(15, 32, 39, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        justify-content: center;
+      }
+      
+      .timeline::before {
+        left: 30px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 0;
+      }
+      
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even) {
+        left: 0;
+        padding-right: 0;
+        padding-left: 70px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .intro h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+      }
+      
+      section {
+        padding: 1.5rem;
+      }
+      
+      .specialization-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .portfolio-pictures {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .portfolio-pictures img {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .card-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <div class="intro">
+          <h1>
+            <i class="fas fa-user-circle"></i> Thule-Oscar 
+            <span class="portfolio-label"><i class="fas fa-briefcase"></i> Portfolio</span>
+          </h1>
+          <div><i class="fas fa-code"></i> Full-Stack Developer | Inter-Mid-Senior | 7 Years Experience</div>
+        </div>
+        <div class="portfolio-pictures">
+         
+        </div>
+        <nav>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+          <a href="projectlib.html"><i class="fas fa-folders"></i> Projects</a>
+          <a href="Technologies.html"><i class="fas fa-cpu"></i> Tech & Tools</a>
+          <a href="specialize.html"><i class="fas fa-target"></i> Specialization</a>
+          <a href="contact.html"><i class="fab fa-github"></i> Git Hub & Contacts</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title">
+      <h2><i class="fas fa-target"></i> My Specializations</h2>
+      <p>With 7 years of self-directed learning and a Bachelor's degree in Information Technology (Business Systems), I've cultivated expertise across multiple domains. Here's a breakdown of my technical specializations and proficiency levels.</p>
+      <div class="degree-badge">
+        <i class="fas fa-graduation-cap"></i> BSc Information Technology (Business Systems)
+      </div>
+    </section>
+
+    <section class="specialization-grid">
+      <div class="specialty-card">
+        <div class="card-header">
+          <i class="fas fa-code"></i>
+          <h3>Frontend Development</h3>
+        </div>
+        <div class="card-body">
+          <p>Creating responsive, accessible, and performant user interfaces with modern JavaScript frameworks and CSS architectures.</p>
+          <div class="tech-stack">
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Vue.js</span>
+            <span class="tech-pill">Angular</span>
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">SASS</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Proficiency</span>
+              <span>90%</span>
+            </div>
+            <div class="progress-bar frontend">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specialty-card">
+        <div class="card-header">
+          <i class="fas fa-server"></i>
+          <h3>Backend Development</h3>
+        </div>
+        <div class="card-body">
+          <p>Building scalable server-side applications, RESTful APIs, and microservices with various frameworks and languages.</p>
+          <div class="tech-stack">
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Express</span>
+            <span class="tech-pill">JWT</span>
+            <span class="tech-pill">bycript</span>
+            
+          </div>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Proficiency</span>
+              <span>85%</span>
+            </div>
+            <div class="progress-bar backend">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specialty-card">
+        <div class="card-header">
+          <i class="fas fa-database"></i>
+          <h3>Database Management</h3>
+        </div>
+        <div class="card-body">
+          <p>Designing efficient database schemas, building optimized queries, and managing NoSQL databases.</p>
+          <div class="tech-stack">
+            
+            <span class="tech-pill">MongoDB</span>
+            <span class="tech-pill">Redis</span>
+            <span class="tech-pill">atlas</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Proficiency</span>
+              <span>80%</span>
+            </div>
+            <div class="progress-bar database">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specialty-card">
+        <div class="card-header">
+          <i class="fas fa-cloud"></i>
+          <h3>DevOps & Cloud</h3>
+        </div>
+        <div class="card-body">
+          <p>Implementing CI/CD pipelines, containerization, and cloud infrastructure management for scalable applications.</p>
+          <div class="tech-stack">
+            <span class="tech-pill">Docker</span>
+            <span class="tech-pill">Kubernetes</span>
+            <span class="tech-pill">cloudinary</span>
+            
+            <span class="tech-pill">GitHub Actions</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Proficiency</span>
+              <span>75%</span>
+            </div>
+            <div class="progress-bar devops">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specialty-card">
+        <div class="card-header">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Mobile Development</h3>
+        </div>
+        <div class="card-body">
+          <p>Building cross-platform mobile applications with React Native and native Android development.</p>
+          <div class="tech-stack">
+            <span class="tech-pill">React Native</span>
+            <span class="tech-pill">React </span>
+            <span class="tech-pill">next</span>
+            <span class="tech-pill">Android</span>
+            <span class="tech-pill">iOS</span>
+            <span class="tech-pill">Expo</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Proficiency</span>
+              <span>80%</span>
+            </div>
+            <div class="progress-bar mobile">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-timeline">
+      <div class="timeline-title">
+        <h2><i class="fas fa-history"></i> My Development Journey</h2>
+        <p>7 years of self-directed learning and growth in software development</p>
+        <div class="journey-subtitle">
+          <i class="fas fa-graduation-cap"></i> Bachelor of Information Technology (Business Systems)
+        </div>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2018 - 2019</div>
+            <div class="timeline-role">Junior Frontend Developer</div>
+            <p>Started my journey focusing on HTML, CSS, and JavaScript. Built responsive websites and learned modern frameworks through self-study.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2019 - 2020</div>
+            <div class="timeline-role">Frontend Developer</div>
+            <p>Advanced to working with React and Vue.js. Mastered state management solutions and component-based architecture through independent projects.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2020 - 2021</div>
+            <div class="timeline-role">Full-Stack Developer</div>
+            <p>Expanded into backend development with Node.js and Express. Built RESTful APIs and worked with databases while pursuing my degree in IT Business Systems.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2021 - 2022</div>
+            <div class="timeline-role">Senior Full-Stack Developer</div>
+            <p>Architected complex applications, implemented DevOps practices, and began mentoring other developers while completing my bachelor's degree.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2022 - Present</div>
+            <div class="timeline-role">Inter-Mid-Senior Developer</div>
+            <p>Specializing in scalable solutions, exploring emerging technologies, and continuously expanding my skill set through self-directed learning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to Bring Your Project to Life?</h2>
+      <p>With my diverse skill set, 7 years of experience, and a solid educational foundation in IT Business Systems, I can help you build robust, scalable, and user-friendly applications.</p>
+      <a href="contact.html" class="cta-button">Get in Touch</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Thule-Oscar | Full-Stack Developer Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    // Animation for progress bars
+    document.addEventListener('DOMContentLoaded', function() {
+      const progressBars = document.querySelectorAll('.progress-fill');
+      
+      setTimeout(() => {
+        progressBars.forEach(bar => {
+          const width = bar.parentElement.classList.contains('frontend') ? '90%' :
+                       bar.parentElement.classList.contains('backend') ? '85%' :
+                       bar.parentElement.classList.contains('database') ? '80%' :
+                       bar.parentElement.classList.contains('devops') ? '75%' : '80%';
+          
+          bar.style.width = '0';
+          
+          setTimeout(() => {
+            bar.style.transition = 'width 1.5s ease-in-out';
+            bar.style.width = width;
+          }, 200);
+        });
+      }, 500);
+      
+      // Timeline animation
+      const timelineItems = document.querySelectorAll('.timeline-content');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      timelineItems.forEach(item => {
+        item.style.opacity = 0;
+        item.style.transform = 'translateY(20px)';
+        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(item);
+      });
+      
+      // Add subtle animation to specialty cards
+      const specialtyCards = document.querySelectorAll('.specialty-card');
+      
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      specialtyCards.forEach(card => {
+        card.style.opacity = 0;
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        cardObserver.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>

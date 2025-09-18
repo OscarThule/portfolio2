@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thule-Oscar | Tech & Tools</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    :root {
+      --primary: #2c5364;
+      --secondary: #3498db;
+      --accent: #2ecc71;
+      --dark: #0f2027;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--dark), #203a43, var(--primary));
+      color: var(--light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(15, 32, 39, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .header-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    
+    .intro h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .portfolio-label {
+      font-size: 1rem;
+      font-weight: normal;
+      background: rgba(46, 204, 113, 0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-left: 0.8rem;
+    }
+    
+    .portfolio-pictures {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .portfolio-pictures img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--secondary);
+      transition: var(--transition);
+    }
+    
+    .portfolio-pictures img:hover {
+      transform: scale(1.1);
+      border-color: var(--accent);
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    
+    nav a:hover {
+      background: rgba(52, 152, 219, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    /* Main Content Styles */
+    main {
+      flex: 1;
+      margin: 2rem auto;
+      width: 100%;
+    }
+    
+    section {
+      margin-bottom: 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.5rem 0 1rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    /* Page Title Section */
+    .page-title {
+      text-align: center;
+    }
+    
+    /* Tech Categories */
+    .tech-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .tech-category {
+      background: rgba(15, 32, 39, 0.7);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .tech-category:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .tech-category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    
+    .tech-category-header i {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    
+    .tech-item {
+      background: rgba(52, 152, 219, 0.2);
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      border: 1px solid rgba(52, 152, 219, 0.3);
+    }
+    
+    .tech-item:hover {
+      background: rgba(46, 204, 113, 0.2);
+      transform: scale(1.05);
+      border-color: rgba(46, 204, 113, 0.3);
+    }
+    
+    .tech-item i {
+      font-size: 1.2rem;
+    }
+    
+    /* Tech Stack Visualization */
+    .tech-visualization {
+      text-align: center;
+    }
+    
+    .tech-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .tech-cloud-item {
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 25px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    
+    .tech-cloud-item:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Experience Level */
+    .experience-level {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .experience-item {
+      flex: 1;
+      min-width: 250px;
+      background: rgba(15, 32, 39, 0.7);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .experience-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    
+    .experience-header i {
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    
+    .progress-container {
+      margin-top: 1rem;
+    }
+    
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+    }
+    
+    /* Footer Styles */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      background: rgba(15, 32, 39, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .intro h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+      }
+      
+      section {
+        padding: 1.5rem;
+      }
+      
+      .portfolio-pictures {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .portfolio-pictures img {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .tech-category-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <div class="intro">
+          <h1>
+            <i class="fas fa-user-circle"></i> Thule-Oscar 
+            <span class="portfolio-label"><i class="fas fa-briefcase"></i> Portfolio</span>
+          </h1>
+          <div><i class="fas fa-code"></i> Full-Stack Developer | Inter-Mid-Senior | 7 Years Experience</div>
+        </div>
+        <div class="portfolio-pictures">
+          
+        </div>
+        <nav>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+          <a href="projectlib.html"><i class="fas fa-folders"></i> Projects</a>
+          <a href="Technologies.html" class="active"><i class="fas fa-cpu"></i> Tech & Tools</a>
+          <a href="specialize.html"><i class="fas fa-target"></i> Specialization</a>
+          <a href="contact.html"><i class="fab fa-github"></i> Git Hub & Contacts</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title">
+      <h2><i class="fas fa-cpu"></i> Tech Stack & Tools</h2>
+      <p>With 7 years of experience, I've worked with a wide range of technologies and tools. Here's a comprehensive overview of my technical arsenal.</p>
+    </section>
+
+    <section class="tech-categories">
+      <div class="tech-category">
+        <div class="tech-category-header">
+          <i class="fas fa-code"></i>
+          <h3>Frontend Development</h3>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item"><i class="fab fa-react"></i> React and   React Native</div>
+          <div class="tech-item"><i class="fab fa-vuejs"></i> Vue.js</div>
+          
+          <div class="tech-item"><i class="fab fa-js"></i> JavaScript</div>
+          <div class="tech-item"><i class="fas fa-code"></i> TypeScript</div>
+          <div class="tech-item"><i class="fab fa-html5"></i> HTML5</div>
+         
+          <div class="tech-item"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+          <div class="tech-item"><i class="fas fa-tachometer-alt"></i> Redux</div>
+         
+        </div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tech-category-header">
+          <i class="fas fa-server"></i>
+          <h3>Backend Development</h3>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item"><i class="fab fa-node-js"></i> Node.js</div>
+          <div class="tech-item"><i class="fas fa-bolt"></i> Express</div>
+          <div class="tech-item"><i class="fab fa-python"></i> Python</div>
+          <div class="tech-item"><i class="fas fa-code"></i> RESTful APIs</div>
+          <div class="tech-item"><i class="fas fa-plug"></i> GraphQL</div>
+          <div class="tech-item"><i class="fas fa-bolt"></i> Socket.io</div>
+          <div class="tech-item"><i class="fas fa-shield-alt"></i> JWT</div>
+          <div class="tech-item"><i class="fas fa-key"></i> OAuth</div>
+        </div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tech-category-header">
+          <i class="fas fa-database"></i>
+          <h3>Database Management</h3>
+        </div>
+        <div class="tech-list">
+          
+          <div class="tech-item"><i class="fas fa-database"></i> MongoDB</div>
+          <div class="tech-item"><i class="fas fa-memory"></i> Redis</div>
+          
+          <div class="tech-item"><i class="fas fa-sync"></i> Mongoose</div>
+          
+        </div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tech-category-header">
+          <i class="fas fa-cloud"></i>
+          <h3>DevOps & Cloud</h3>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item"><i class="fab fa-docker"></i> Docker</div>
+          <div class="tech-item"><i class="fas fa-ship"></i> Kubernetes</div>
+          
+          <div class="tech-item"><i class="fab fa-github"></i> GitHub Actions</div>
+          <div class="tech-item"><i class="fas fa-code-branch"></i> CI/CD</div>
+          <div class="tech-item"><i class="fas fa-server"></i> Ingress</div>
+          
+    
+        </div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tech-category-header">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Mobile Development</h3>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item"><i class="fab fa-react"></i> React Native</div>
+          <div class="tech-item"><i class="fab fa-android"></i> Android</div>
+          <div class="tech-item"><i class="fab fa-apple"></i> iOS</div>
+          <div class="tech-item"><i class="fas fa-rocket"></i> Expo</div>
+          <div class="tech-item"><i class="fas fa-paint-brush"></i> NativeWind</div>
+        </div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tech-category-header">
+          <i class="fas fa-tools"></i>
+          <h3>Development Tools</h3>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item"><i class="fab fa-git"></i> Git</div>
+          <div class="tech-item"><i class="fab fa-github"></i> GitHub</div>
+          <div class="tech-item"><i class="fab fa-gitlab"></i> GitLab</div>
+          <div class="tech-item"><i class="fas fa-code"></i> VS Code</div>
+          <div class="tech-item"><i class="fas fa-terminal"></i> Terminal</div>
+          <div class="tech-item"><i class="fas fa-vial"></i> Testing Library</div>
+          <div class="tech-item"><i class="fas fa-bug"></i> Debugging Tools</div>
+          <div class="tech-item"><i class="fas fa-box"></i> npm/yarn</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-visualization">
+      <h2><i class="fas fa-chart-pie"></i> Tech Stack Overview</h2>
+      <p>Visual representation of my technology expertise and proficiency levels</p>
+      
+      <div class="tech-cloud">
+        <div class="tech-cloud-item"><i class="fab fa-react"></i> React</div>
+        <div class="tech-cloud-item"><i class="fab fa-node-js"></i> Node.js</div>
+        <div class="tech-cloud-item"><i class="fas fa-database"></i> MongoDB</div>
+        <div class="tech-cloud-item"><i class="fab fa-docker"></i> Docker</div>
+        <div class="tech-cloud-item"><i class="fas fa-ship"></i> Kubernetes</div>
+        <div class="tech-cloud-item"><i class="fas fa-bolt"></i> Express</div>
+        <div class="tech-cloud-item"><i class="fas fa-tachometer-alt"></i> Redux</div>
+        <div class="tech-cloud-item"><i class="fab fa-aws"></i> cloudinary</div>
+        <div class="tech-cloud-item"><i class="fas fa-code"></i> TypeScript</div>
+        <div class="tech-cloud-item"><i class="fas fa-mobile-alt"></i> React Native</div>
+        
+        <div class="tech-cloud-item"><i class="fas fa-memory"></i> Redis</div>
+      </div>
+    </section>
+
+    <section class="experience-level">
+      <div class="experience-item">
+        <div class="experience-header">
+          <i class="fas fa-star"></i>
+          <h3>Expert Level</h3>
+        </div>
+        <p>Technologies I have extensive experience with and can architect solutions</p>
+        <div class="progress-container">
+          <div class="progress-label">
+            <span>Proficiency</span>
+            <span>90%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item">React</div>
+          <div class="tech-item">Node.js</div>
+          <div class="tech-item">JavaScript</div>
+          <div class="tech-item">MongoDB</div>
+          <div class="tech-item">Express</div>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <i class="fas fa-check-circle"></i>
+          <h3>Proficient Level</h3>
+        </div>
+        <p>Technologies I'm comfortable with and can build production applications</p>
+        <div class="progress-container">
+          <div class="progress-label">
+            <span>Proficiency</span>
+            <span>75%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item">Docker</div>
+          <div class="tech-item">AWS</div>
+          <div class="tech-item">React Native</div>
+          <div class="tech-item">TypeScript</div>
+          <div class="tech-item">Redis</div>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <i class="fas fa-book"></i>
+          <h3>Learning Level</h3>
+        </div>
+        <p>Technologies I'm currently exploring and building projects with</p>
+        <div class="progress-container">
+          <div class="progress-label">
+            <span>Proficiency</span>
+            <span>60%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 60%"></div>
+          </div>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item">Kubernetes</div>
+          <div class="tech-item">GraphQL</div>
+          <div class="tech-item">TensorFlow</div>
+          <div class="tech-item">WebAssembly</div>
+          <div class="tech-item">Go</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Thule-Oscar | Full-Stack Developer Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    // Animation for progress bars
+    document.addEventListener('DOMContentLoaded', function() {
+      const progressBars = document.querySelectorAll('.progress-fill');
+      
+      setTimeout(() => {
+        progressBars.forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0';
+          
+          setTimeout(() => {
+            bar.style.transition = 'width 1.5s ease-in-out';
+            bar.style.width = width;
+          }, 200);
+        });
+      }, 500);
+      
+      // Add subtle animation to tech items
+      const techItems = document.querySelectorAll('.tech-item, .tech-cloud-item');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      techItems.forEach(item => {
+        item.style.opacity = 0;
+        item.style.transform = 'translateY(20px)';
+        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(item);
+      });
+    });
+  </script>
+</body>
+</html>
